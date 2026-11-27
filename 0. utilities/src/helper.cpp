@@ -41,6 +41,8 @@ using namespace std;
 
 namespace ultrascan {
 	void print_title() {
+        ColorPrinter printer;
+
 		// Save the current color
 		save_color();
 		atexit(restore_color);
@@ -49,13 +51,15 @@ namespace ultrascan {
         set_codepage();
 		atexit(restore_codepage);
 
-		set_color(INVERSE_GREY);
-		print(" ultrascan 1.3.1 {}2024-2026, Manh Khang Vu ", copyright);
-		set_color(WHITE); print("\n\n");
+        printer
+            .setcolor(Color::black, Color::dark_white)\
+            .print(" ultrascan 2.0.0 {}2024-2027, Manh Khang Vu ", copyright);
+        printer.setcolor(Color::white).print("\n\n");
 	}
 
 	void print_header(const string& title) {
-		set_color(INVERSE_WHITE); print(" {:<{}}", title, horizontal_width);
-		set_color(WHITE); print("\n\n");
+		ColorPrinter printer;
+        printer.setcolor(Color::black, Color::white).print(" {:<{}}", title, horizontal_width);
+		printer.setcolor(Color::white).print("\n\n");
 	}
 }	// End of namespace ultrascan
