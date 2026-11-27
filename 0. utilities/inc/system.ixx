@@ -1,6 +1,5 @@
-#pragma once
-/*! \file	    system.hpp
-	\brief	    System utilities
+/*! \file	    system.ixx
+	\brief	    Console system utilities
 	\author	    Manh Khang Vu
 	\date	    2024-12-03
 	\copyright	Manh Khang Vu
@@ -35,16 +34,12 @@
 
   ============================================================= */
 
-#if defined(_WIN32)
-#include <Windows.h>
-#undef min		// Remove <Windows.h> terrible min & max MACRO
-#undef max
-#endif
+export module ultrascan.utilities:system;
 
-namespace fileusage {
-	extern CONSOLE_SCREEN_BUFFER_INFO csbi;
-	extern UINT codepage;
-	extern size_t horizontal_width;
+import std;
+
+export namespace ultrascan {
+	extern std::size_t horizontal_width;
 
 	// === 1. Color functions ======================================
 	/*	\brief		Save the current color of the console
@@ -52,16 +47,20 @@ namespace fileusage {
 	void save_color();
 
 	/*	\brief		Set the color of the console
-		\param		WORD - The attribute of the color
+		\param		unsigned short - The attribute of the color (use ColorPrinter)
 	*/
-	void set_color(WORD attribute);
+	void set_color(unsigned short attribute);
 
 	/*	\brief		Restore the color of the console
 	*/
 	void restore_color();
 
 	// === 2. Codepage functions ===================================
+	/*	\brief		Switch to the codepage of the line drawing characters (Windows only)
+	*/
+	void set_codepage();
+
 	/*	\brief		Restore the original codepage after executing the program
 	*/
 	void restore_codepage();
-}	// End of namespace fileusage
+}	// End of namespace ultrascan

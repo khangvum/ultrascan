@@ -1,8 +1,7 @@
-#pragma once
-/*! \file	    utilities.hpp
-	\brief	    <utilities> header file
+/*! \file	    ColorPrinter.ixx
+	\brief	    ColorPrinter class declaration
 	\author	    Manh Khang Vu
-	\date	    2024-12-03
+	\date	    2026-11-26
 	\copyright	Manh Khang Vu
 
   =============================================================
@@ -35,6 +34,22 @@
 
   ============================================================= */
 
-#include "inc/constants.hpp"
-#include "inc/helper.hpp"
-#include "inc/system.hpp"
+export module ultrascan.utilities:color_printer;
+
+import :printer_base;
+import :constants;
+
+export namespace ultrascan {
+	/*! \class	ColorPrinter
+		\brief	Printer that can change the console colors
+	*/
+	class ColorPrinter : public PrinterBase<ColorPrinter> {
+	public:
+		/*! \brief	Sets the color of the text printed next
+			\param	text Text color
+			\param	background Background color
+			\return	This printer
+		*/
+		ColorPrinter& setcolor(Color text, Color background = Color::black);
+	};
+}	// End of namespace ultrascan
