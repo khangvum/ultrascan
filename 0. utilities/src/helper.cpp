@@ -40,7 +40,7 @@ import std;
 using namespace std;
 
 namespace ultrascan {
-	void print_title() {
+    void print_title(string_view mode) {
         ColorPrinter printer;
 
 		// Save the current color
@@ -51,9 +51,9 @@ namespace ultrascan {
         set_codepage();
 		atexit(restore_codepage);
 
-        printer
-            .setcolor(Color::black, Color::dark_white)\
-            .print(" ultrascan 2.0.0 {}2024-2027, Manh Khang Vu ", copyright);
+        printer.setcolor(Color::black, Color::dark_white)
+            .print(" ultrascan{}{} 2.0.0 {}2024-2027, Manh Khang Vu ",
+                mode.empty() ? "" : " ", mode, copyright);
         printer.setcolor(Color::white).print("\n\n");
 	}
 

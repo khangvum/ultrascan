@@ -41,7 +41,7 @@ import std;
 export namespace ultrascan {
     /*	\brief		Print the title of the program
     */
-    void print_title();
+    void print_title(std::string_view mode = {});
 
     /*	\brief		Print the header of each section
         \param		const std::string& - Title
