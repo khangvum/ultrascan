@@ -77,6 +77,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
+      <BuildStlModules>true</BuildStlModules>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -92,6 +93,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
+      <BuildStlModules>true</BuildStlModules>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -107,6 +109,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
+      <BuildStlModules>true</BuildStlModules>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -122,6 +125,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
+      <BuildStlModules>true</BuildStlModules>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -131,40 +135,75 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\0. utilities\src\constants.cpp" />
+    <ClCompile Include="..\0. utilities\inc\ColorPrinter.ixx" />
+    <ClCompile Include="..\0. utilities\inc\PrinterBase.ixx" />
+    <ClCompile Include="..\0. utilities\src\ColorPrinter.cpp" />
     <ClCompile Include="..\0. utilities\src\helper.cpp" />
     <ClCompile Include="..\0. utilities\src\system.cpp" />
-    <ClCompile Include="..\1. arguments\src\args.cpp" />
-    <ClCompile Include="..\1. arguments\src\Arguments.cpp" />
-    <ClCompile Include="..\2. scan\src\Extension.cpp" />
-    <ClCompile Include="..\2. scan\src\ExtensionInfo.cpp" />
-    <ClCompile Include="..\2. scan\src\scan_directory.cpp" />
-    <ClCompile Include="..\2. scan\src\ThreadPool.cpp" />
-    <ClCompile Include="..\3. report\src\benchmark.cpp" />
-    <ClCompile Include="..\3. report\src\summary.cpp" />
-    <ClCompile Include="..\3. report\src\verbose.cpp" />
+    <ClCompile Include="..\1. arguments\arguments.ixx" />
+    <ClCompile Include="..\1. arguments\inc\CommandLineArgs.ixx" />
+    <ClCompile Include="..\1. arguments\inc\GrepArguments.ixx" />
+    <ClCompile Include="..\1. arguments\inc\help.ixx" />
+    <ClCompile Include="..\1. arguments\inc\ModeArguments.ixx" />
+    <ClCompile Include="..\1. arguments\inc\parse_grep.ixx" />
+    <ClCompile Include="..\1. arguments\inc\parse_mode.ixx" />
+    <ClCompile Include="..\1. arguments\inc\parse_usage.ixx" />
+    <ClCompile Include="..\1. arguments\inc\UsageArguments.ixx" />
+    <ClCompile Include="..\1. arguments\src\help.cpp" />
+    <ClCompile Include="..\1. arguments\src\parse_grep.cpp" />
+    <ClCompile Include="..\1. arguments\src\parse_mode.cpp" />
+    <ClCompile Include="..\1. arguments\src\parse_usage.cpp" />
+    <ClCompile Include="..\2. threading\inc\Cpp20ThreadPool.ixx" />
+    <ClCompile Include="..\2. threading\inc\CriticalSection.ixx" />
+    <ClCompile Include="..\2. threading\inc\ThreadPool.ixx" />
+    <ClCompile Include="..\2. threading\inc\Win32ThreadPool.ixx" />
+    <ClCompile Include="..\2. threading\src\Cpp20ThreadPool.cpp" />
+    <ClCompile Include="..\2. threading\src\CriticalSection.cpp" />
+    <ClCompile Include="..\2. threading\src\ThreadPool.cpp" />
+    <ClCompile Include="..\2. threading\src\Win32ThreadPool.cpp" />
+    <ClCompile Include="..\2. threading\threading.ixx" />
+    <ClCompile Include="..\3. usage\inc\benchmark.ixx" />
+    <ClCompile Include="..\3. usage\inc\Extension.ixx" />
+    <ClCompile Include="..\3. usage\inc\ExtensionInfo.ixx" />
+    <ClCompile Include="..\3. usage\inc\run_usage.ixx" />
+    <ClCompile Include="..\3. usage\inc\scan_directory.ixx" />
+    <ClCompile Include="..\3. usage\inc\usage_report.ixx" />
+    <ClCompile Include="..\3. usage\inc\verbose.ixx" />
+    <ClCompile Include="..\3. usage\src\benchmark.cpp" />
+    <ClCompile Include="..\3. usage\src\run_usage.cpp" />
+    <ClCompile Include="..\3. usage\src\scan_directory.cpp" />
+    <ClCompile Include="..\3. usage\src\usage_report.cpp" />
+    <ClCompile Include="..\3. usage\src\verbose.cpp" />
+    <ClCompile Include="..\3. usage\usage.ixx" />
+    <ClCompile Include="..\4. grep\grep.ixx" />
+    <ClCompile Include="..\4. grep\inc\GrepEngine.ixx" />
+    <ClCompile Include="..\4. grep\inc\GrepResults.ixx" />
+    <ClCompile Include="..\4. grep\inc\grep_report.ixx" />
+    <ClCompile Include="..\4. grep\inc\run_grep.ixx" />
+    <ClCompile Include="..\4. grep\src\GrepEngine.cpp" />
+    <ClCompile Include="..\4. grep\src\grep_report.cpp" />
+    <ClCompile Include="..\4. grep\src\run_grep.cpp" />
     <ClCompile Include="ConsoleApp.cpp" />
-    <ClCompile Include="fileusage.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="ultrascan.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\0. utilities\inc\constants.hpp" />
-    <ClInclude Include="..\0. utilities\inc\helper.hpp" />
-    <ClInclude Include="..\0. utilities\inc\system.hpp" />
-    <ClInclude Include="..\0. utilities\utilities.hpp" />
-    <ClInclude Include="..\1. arguments\arguments.hpp" />
-    <ClInclude Include="..\1. arguments\inc\args.hpp" />
-    <ClInclude Include="..\1. arguments\inc\Arguments.hpp" />
-    <ClInclude Include="..\2. scan\inc\Extension.hpp" />
-    <ClInclude Include="..\2. scan\inc\ExtensionInfo.hpp" />
-    <ClInclude Include="..\2. scan\inc\scan_directory.hpp" />
-    <ClInclude Include="..\2. scan\inc\ThreadPool.hpp" />
-    <ClInclude Include="..\2. scan\scan.hpp" />
-    <ClInclude Include="..\3. report\inc\benchmark.hpp" />
-    <ClInclude Include="..\3. report\inc\summary.hpp" />
-    <ClInclude Include="..\3. report\inc\verbose.hpp" />
-    <ClInclude Include="..\3. report\report.hpp" />
-    <ClInclude Include="ConsoleApp.hpp" />
-    <ClInclude Include="fileusage.hpp" />
+    <ClCompile Include="..\0. utilities\inc\constants.ixx">
+      <FileType>Document</FileType>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\inc\helper.ixx">
+      <FileType>Document</FileType>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\inc\system.ixx">
+      <FileType>Document</FileType>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\utilities.ixx">
+      <FileType>Document</FileType>
+    </ClCompile>
+    <ClCompile Include="ConsoleApp.ixx">
+      <FileType>Document</FileType>
+    </ClCompile>
+    <ClInclude Include="makeapp.hpp" />
     <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
@@ -172,7 +211,7 @@
     <None Include="..\README.md" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="fileusage.rc" />
+    <ResourceCompile Include="ultrascan.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
