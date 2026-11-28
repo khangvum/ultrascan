@@ -18,9 +18,9 @@ export namespace ultrascan {
 	void sort_files(std::vector<FileMatches>& files);
 
 	/*! \brief	Prints the grouped match report
-		\param	files Sorted files containing matches
+		\param	summary Search summary whose files have been sorted
 	*/
-	void print_grep_report(const std::vector<FileMatches>& files);
+	void print_grep_report(const SearchSummary& summary);
 
 	/*! \brief	Prints search totals and elapsed time
 		\param	files_with_matches Number of files containing matches

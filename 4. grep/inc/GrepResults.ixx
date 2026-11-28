@@ -34,6 +34,7 @@ export namespace ultrascan {
 	struct SearchSummary {
 		std::size_t files_scanned{};
 		std::size_t total_matches{};
+		std::size_t longest_quoted_path_width{};
 		std::vector<FileMatches> files;
 	};
 }	// End of namespace ultrascan

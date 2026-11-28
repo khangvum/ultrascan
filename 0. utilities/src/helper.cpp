@@ -59,7 +59,8 @@ namespace ultrascan {
 
 	void print_header(const string& title) {
 		ColorPrinter printer;
-        printer.setcolor(Color::black, Color::white).print(" {:<{}}", title, horizontal_width);
+        const size_t title_width{ horizontal_width > 0 ? horizontal_width - 1 : 0 };
+        printer.setcolor(Color::black, Color::white).print(" {:<{}} ", title, title_width);
 		printer.setcolor(Color::white).print("\n\n");
 	}
 }	// End of namespace ultrascan

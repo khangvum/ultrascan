@@ -9,6 +9,7 @@ module ultrascan.grep;
 
 import ultrascan.arguments;
 import ultrascan.threading;
+import ultrascan.utilities;
 
 import std;
 using namespace std;
@@ -22,19 +23,26 @@ namespace ultrascan {
             });
     }
 
-    void print_grep_report(const vector<FileMatches>& files) {
-        cout << "Grep Report:\n\n";
+    void print_grep_report(const SearchSummary& summary) {
+        ColorPrinter printer;
+        horizontal_width = max(string("Grep Report").size(), summary.longest_quoted_path_width);
+        print_header("Grep Report");
 
-        for (const FileMatches& file_matches : files) {
-            cout << "\"" << file_matches.file.string() << "\"\n";
+        for (const FileMatches& file_matches : summary.files) {
+            printer.setcolor(Color::green).print("\"{}\"\n", file_matches.file.string());
+
             for (const LineMatch& line_match : file_matches.lines) {
-                cout << "[" << line_match.line_number;
+                printer
+                    .setcolor(Color::white).print("[")
+                    .setcolor(Color::yellow).print(line_match.line_number);
                 if (line_match.match_count > 1) {
-                    cout << ":" << line_match.match_count;
+                    printer
+                        .setcolor(Color::white).print(":")
+                        .setcolor(Color::cyan).print(line_match.match_count);
                 }
-                cout << "] " << line_match.line << "\n";
+                printer.setcolor(Color::white).print("] {}\n", line_match.line);
             }
-            cout << "\n";
+            print("\n");
         }
     }
 
@@ -43,8 +51,12 @@ namespace ultrascan {
         size_t total_matches,
         chrono::duration<double> elapsed
     ) {
-        cout << "Files with matches = " << files_with_matches << "\n";
-        cout << "Total number of matches = " << total_matches << "\n";
-        cout << "Scan Completed in " << elapsed.count() << "s\n";
+        ColorPrinter printer;
+        printer.setcolor(Color::white).print("Files with matches = ");
+        printer.setcolor(Color::green).print("{}\n", files_with_matches);
+        printer.setcolor(Color::white).print("Total number of matches = ");
+        printer.setcolor(Color::green).print("{}\n", total_matches);
+        printer.setcolor(Color::white).print("Scan Completed in ");
+        printer.setcolor(Color::cyan).print("{}s\n", elapsed.count());
     }
 }	// End of namespace ultrascan

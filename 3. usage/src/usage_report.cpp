@@ -34,11 +34,11 @@ namespace ultrascan {
 		ColorPrinter printer;
 		// Calculate the widths of the columns, the total counts & sizes
 		// and fin the largest count
-		streamsize ext_width{ 0 }, count_width{ 0 }, size_width{ 0 };
-		size_t total_counts{ 0 };
-		streamsize total_sizes{ 0 };
+		streamsize ext_width{}, count_width{}, size_width{};
+		size_t total_counts{};
+		streamsize total_sizes{};
 
-		size_t largest_count{ 0 };
+		size_t largest_count{};
 
 		find_maxima(ext_deque, ext_width, count_width, size_width, total_counts, total_sizes, largest_count);
 		string horizontal_line{ string(ext_width, dash) + cross + string(count_width, dash) + cross + string(size_width, dash) };

@@ -28,8 +28,6 @@ namespace ultrascan {
             return EXIT_SUCCESS;
         }
 
-        cout.imbue(locale(""));
-
         // Start the search and measure the elapsed time
         const auto start_time{ chrono::steady_clock::now() };
         auto thread_pool{ make_platform_thread_pool() };
@@ -40,7 +38,7 @@ namespace ultrascan {
         sort_files(summary.files);
 
         // Print the report
-        print_grep_report(summary.files);
+        print_grep_report(summary);
 
         // Calculate the elapsed time
         const auto elapsed{ chrono::duration<double>{

@@ -53,5 +53,15 @@ export namespace ultrascan {
 			std::print(format, std::forward<Args>(args)...);
 			return static_cast<Derived&>(*this);
 		}
+
+		/*! \brief	Prints a single value
+			\return	The derived printer, so calls can be chained
+		*/
+		template <typename T>
+			requires std::is_arithmetic_v<std::remove_cvref_t<T>>
+		Derived& print(T value) {
+			std::print("{}", value);
+			return static_cast<Derived&>(*this);
+		}
 	};
 }	// End of namespace ultrascan

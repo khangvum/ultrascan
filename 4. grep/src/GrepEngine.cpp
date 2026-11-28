@@ -9,6 +9,7 @@ module ultrascan.grep;
 
 import ultrascan.arguments;
 import ultrascan.threading;
+import ultrascan.utilities;
 
 import std;
 using namespace std;
@@ -31,6 +32,7 @@ namespace ultrascan {
 		}
 
 		bool has_scanned_directory{};
+        ColorPrinter printer;
 		while (files != filesystem::recursive_directory_iterator{}) {
 			const auto& entry{ *files };
 
@@ -46,10 +48,11 @@ namespace ultrascan {
 			else if (is_directory) {
 				if (arguments_.verbose) {
 					lock_guard lock{ output_mutex_ };
-					if (has_scanned_directory) {
-						cout << "\n";
-					}
-					cout << "Scanning: \"" << entry.path().string() << "\"\n";
+                    if (has_scanned_directory) {
+                        printer.setcolor(Color::white).print("\n");
+                    }
+                    printer.setcolor(Color::cyan).print("Scanning: ");
+                    printer.setcolor(Color::white).print("\"{}\"\n", entry.path().string());
 					has_scanned_directory = true;
 				}
 			}
@@ -73,6 +76,9 @@ namespace ultrascan {
 
 		// Wait until every submitted file task has completed before returning results
 		thread_pool_.wait();
+
+        printer.setcolor(Color::white).print("\n");
+
 		return move(summary_);
 	}
 
@@ -82,9 +88,12 @@ namespace ultrascan {
 	}
 
 	void GrepEngine::search_file(const filesystem::path& file) {
+        ColorPrinter printer;
+
 		if (arguments_.verbose) {
 			lock_guard lock{ output_mutex_ };
-			cout << "Grepping: \"" << file.string() << "\"\n";
+            printer.setcolor(Color::yellow).print("Grepping: ");
+            printer.setcolor(Color::white).print("\"{}\"\n", file.string());
 		}
 
 		ifstream input{ file };
@@ -112,9 +121,12 @@ namespace ultrascan {
 				file_lines.emplace_back(line_number, occurrence, line);
 				if (arguments_.verbose) {
 					lock_guard lock{ output_mutex_ };
-					cout << "Matched " << occurrence << ": "
-						<< "\"" << file.string() << "\" [" << line_number << "] "
-						<< line << "\n";
+                    printer
+                        .setcolor(Color::green).print("Matched {}: ", occurrence)
+                        .setcolor(Color::white).print("\"{}\" ", file.string())
+                        .setcolor(Color::white).print("[")
+                        .setcolor(Color::yellow).print("{}", line_number)
+                        .setcolor(Color::white).print("] {}\n", line);
 				}
 			}
 			++line_number;
@@ -124,6 +136,10 @@ namespace ultrascan {
 			// Merge one completed file at a time to minimize contention on shared results
 			lock_guard lock{ results_mutex_ };
 			summary_.total_matches += file_total;
+			summary_.longest_quoted_path_width = max(
+				summary_.longest_quoted_path_width,
+				file.string().size() + 2
+			);
 			summary_.files.emplace_back(file, move(file_lines));
 		}
 	}
