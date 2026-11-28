@@ -1,5 +1,5 @@
 /*! \file	    helper.cpp
-	\brief	    Helper utilities
+	\brief	    Console output helpers
 	\author	    Manh Khang Vu
 	\date	    2024-12-03
 	\copyright	Manh Khang Vu
@@ -34,45 +34,33 @@
 
   ============================================================= */
 
-#include "../inc/constants.hpp"
-#include "../inc/helper.hpp"
-#include "../inc/system.hpp"
-#include <print>
+module ultrascan.utilities;
+
+import std;
 using namespace std;
 
-namespace fileusage {
-	void print_title() {
+namespace ultrascan {
+    void print_title(string_view mode) {
+        ColorPrinter printer;
+
 		// Save the current color
 		save_color();
 		atexit(restore_color);
 
-		// Set the codepage to 850
-		SetConsoleOutputCP(850);
+        // Set the codepage for the line drawing characters
+        set_codepage();
 		atexit(restore_codepage);
 
-		set_color(INVERSE_GREY);
-		print(" fileusage 1.3.1 {}2024-2026, Manh Khang Vu ", copyright);
-		set_color(WHITE); print("\n\n");
+        printer.setcolor(Color::black, Color::dark_white)
+            .print(" ultrascan{}{} 2.0.0 {}2024-2027, Manh Khang Vu ",
+                mode.empty() ? "" : " ", mode, copyright);
+        printer.setcolor(Color::white).print("\n\n");
 	}
 
 	void print_header(const string& title) {
-		set_color(INVERSE_WHITE); print(" {:<{}}", title, horizontal_width);
-		set_color(WHITE); print("\n\n");
+		ColorPrinter printer;
+        const size_t title_width{ horizontal_width > 0 ? horizontal_width - 1 : 0 };
+        printer.setcolor(Color::black, Color::white).print(" {:<{}} ", title, title_width);
+		printer.setcolor(Color::white).print("\n\n");
 	}
-
-	void find_maxima(const deque<Extension>& ext_deque, streamsize& ext_width, streamsize& count_width, streamsize& size_width, size_t& total_counts, streamsize& total_sizes, size_t& largest_count) {
-		for (const auto& ext : ext_deque) {
-			if (ext.extension().size() > static_cast<size_t>(ext_width))
-				ext_width = ext.extension().size();
-			total_counts += static_cast<streamsize>(ext.info().count());
-			total_sizes += ext.info().size();
-
-			if (ext.info().count() > largest_count)
-				largest_count = ext.info().count();
-		}
-
-		ext_width = max(ext_width, static_cast<streamsize>(string("Extension").size())) + 1;
-		count_width = static_cast<streamsize>(format_number(total_counts).size() + 5);
-		size_width = static_cast<streamsize>(max(format_number(total_sizes).size(), static_cast<size_t>(string("Size").size())) + 5);
-	}
-}	// End of namespace fileusage
+}	// End of namespace ultrascan

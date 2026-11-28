@@ -1,52 +1,49 @@
-# File Usage
+# UltraScan
 
-A Windows console application that lists **_file usage_** by grouping files based on **_their extensions_**. This program counts the **_total_** number of files and calculates their cumulative **_sizes_**.
+A **_C++23 Windows console application_** for analyzing directory contents, with **_usage mode_** to group files by extension and report their counts and total sizes, and **_grep mode_** to search file contents with a regular expression.
 
-[![C++ Release Build](https://github.com/khangvum/fileusage/actions/workflows/release.yml/badge.svg)](https://github.com/khangvum/fileusage/actions/workflows/release.yml)
-[![Security Scan](https://github.com/khangvum/fileusage/actions/workflows/security.yml/badge.svg)](https://github.com/khangvum/fileusage/actions/workflows/security.yml)
+[![C++ Release Build](https://github.com/khangvum/ultrascan/actions/workflows/release.yml/badge.svg)](https://github.com/khangvum/ultrascan/actions/workflows/release.yml)
+[![Security Scan](https://github.com/khangvum/ultrascan/actions/workflows/security.yml/badge.svg)](https://github.com/khangvum/ultrascan/actions/workflows/security.yml)
 
 ## Features
 
--   Lists **_files in a directory_** and **_groups them by their file extensions_**.
--   Displays the **_total number of files per extension_**.
--   Calculates the cumulative **_size of files for each extension_**.
--   Simple, fast, and lightweight **_console-based_** interface.
+- Groups files by **_extension_**, reporting the total file count and cumulative size for each extension.
+- Filters extensions with a **_regular expression_** in usage mode.
+- Searches file contents with **_regular expressions_** in grep mode, with an optional extension filter.
+- Shows **_color-coded_** results and optional scan details.
+- Uses a **_thread pool_** to scan directories and files concurrently.
 
 ## Modern File Management with `<filesystem>`
 
-For **_efficient_** and **_modern file management_**, the program utilizes the `<filesystem>` library, introduced in **_C++17_**. Compared to legacy and platform-specific methods (_e.g._ `FindFirstFile`, `FindNextFile` on Windows), which were often bulky and mistake-susceptible, this library introduces a **_standardized_**, **_cross-platform_**, and **_intuitive_** approach for handling files and directories.
-
--   **Cross-Platform Compatibility:** The `filesystem` library works seamlessly across **_Windows_**, **_Linux_**, and **_macOS_**, eliminating the need for platform-specific code.
--   **Ease of Use:** This library streamlines **_straightforward_** and **_high-level_** APIs for common operations like iterating directories, retrieving file sizes, and filtering files based on extensions.
-
-    ```cpp
-    for (const auto& entry : std::filesystem::directory_iterator(dir_path)) {
-        if (entry.is_regular_file()) {
-            auto size{ entry.file_size() };
-        }
-    }
-    ```
-
--   **Performance:** Optimized for **_modern hardware_**, `filesystem` offers better performance compared to legacy implementations.
--   **Built-in Error Handling:** This modern approach automatically throws exceptions for **_invalid paths_**, **_permission issues_**, etc. simplifying error management.
+`ultrascan` uses the C++ **_filesystem_** library to traverse directories, identify regular files, and retrieve file metadata. The scanners use permission-skipping options and error codes to handle inaccessible entries and metadata reads.
 
 ## Performance Optimization with Thread Pooling
 
-To improve the program's performance, a custom `ThreadPool` is used for **_concurrent execution_**. Directory enumeration and file metadata reads run in parallel, while each directory aggregates its results locally before one synchronized merge. This avoids lock contention for every file and keeps the scan safe when recursive tasks submit more work.
+The custom `ThreadPool` selects an implementation based on the platform:
 
--   **Parallel Task Execution:** The `ThreadPool` manages **_a pool of worker threads_** that handle tasks concurrently, ensuring **_faster file scanning_**.
--   **Efficient Resource Utilization:** The number of threads is determined from the hardware's logical processors, with a minimum of one worker so scanning still works when the operating system cannot report the count.
+- **Win32ThreadPool:** Uses native Win32 worker threads on Windows.
+- **Cpp20ThreadPool:** Uses C++20 `std::jthread` workers when Win32 is unavailable.
 
-    ```cpp
-    size_t num_threads{ max<size_t>(1, thread::hardware_concurrency()) };
-    ```
+The application uses the selected thread pool to parallelize work in each mode:
 
-## Usage
-  
-<!-- <pre style="font-family: Consolas, monospace; font-size: 14px; background-color: #eee; padding: 15px; border: 1px solid #ccc; border-radius: 5px; white-space: pre; color: #333;"> -->
+- **Usage mode:** Scans directories concurrently and aggregates file counts and sizes locally before merging results.
+- **Grep mode:** Searches eligible files concurrently.
 
+## 💻 Usage
+
+```text
+Usage: ultrascan <mode> [arguments]
+modes:
+        usage   list file usage grouped by extension
+        grep    search files for a regular expression
 ```
-Usage: fileusage [--help] [-hdrsv(x regularexpression)] [folder]
+
+Run `ultrascan --help` for the mode list, `ultrascan usage --help` for usage options, or `ultrascan grep --help` for grep options.
+
+### 📊 File Usage
+
+```text
+Usage: ultrascan usage [--help] [-hdrsvb(x regex)] [folder]
 switches:
         h       help
         d       reverse the order of listing
@@ -59,3 +56,24 @@ switches:
 folder
         starting folder or current folder if not specified
 ```
+
+For example, `ultrascan usage -v C:\Projects` reports extension totals and lists sample file paths.
+
+### 🔎 Grep
+
+```text
+Usage: ultrascan grep [--help] [-hv] <folder> <regex> [extensions]
+switches:
+        h       help
+        v       show scanned directories, files, and matches
+
+folder
+        directory to search recursively
+regex
+        regular expression to match against file contents
+extensions
+        optional dot-separated list, for example .cpp.hpp
+        defaults to .txt when omitted
+```
+
+For example, `ultrascan grep -v C:\Projects "TODO|FIXME" .cpp.hpp` searches C++ source and header files for either expression.

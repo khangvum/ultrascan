@@ -1,0 +1,249 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Source Files\0. utilities">
+      <UniqueIdentifier>{3e0aad70-b430-4192-806d-a7dfadf6267f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\1. arguments">
+      <UniqueIdentifier>{9516b5b5-80c5-45a7-8328-d95c2960801b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\0. utilities\inc">
+      <UniqueIdentifier>{c18227ce-285a-4a59-9893-216ef5ff875b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\0. utilities\src">
+      <UniqueIdentifier>{66018538-6bcd-4ab8-8e9b-5b4e90b129a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\1. arguments\inc">
+      <UniqueIdentifier>{34f0447c-4b55-4f6f-89ec-a73d43101e70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\1. arguments\src">
+      <UniqueIdentifier>{a4af3fcb-67cb-468c-9e18-26c26ad408f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\2. threading">
+      <UniqueIdentifier>{2802d358-ac39-4ace-918f-ad83175ac801}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\2. threading\inc">
+      <UniqueIdentifier>{21277b60-3dc7-4fbd-a78e-a28320253d6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\2. threading\src">
+      <UniqueIdentifier>{81bdfad1-5cfb-4f53-996e-72dc5290dbae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\3. usage">
+      <UniqueIdentifier>{db21cd43-d0e2-4df5-92d7-7ba33c0a97aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\3. usage\inc">
+      <UniqueIdentifier>{b967436f-761d-47ca-9d50-f1c301798dae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\3. usage\src">
+      <UniqueIdentifier>{cf2a3625-d4ec-4f2c-a4da-afaf125633e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\4. grep">
+      <UniqueIdentifier>{1f6384f8-4d08-4ea1-9cdf-e433772a1629}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\4. grep\inc">
+      <UniqueIdentifier>{1c7507ab-2ba5-4616-ab51-574bffc86a09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\4. grep\src">
+      <UniqueIdentifier>{06484639-ef59-4dd4-ae53-c6205524a499}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="ConsoleApp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\src\ColorPrinter.cpp">
+      <Filter>Source Files\0. utilities\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\src\helper.cpp">
+      <Filter>Source Files\0. utilities\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\src\system.cpp">
+      <Filter>Source Files\0. utilities\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\inc\ColorPrinter.ixx">
+      <Filter>Source Files\0. utilities\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\inc\PrinterBase.ixx">
+      <Filter>Source Files\0. utilities\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\inc\constants.ixx">
+      <Filter>Source Files\0. utilities\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\inc\helper.ixx">
+      <Filter>Source Files\0. utilities\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\inc\system.ixx">
+      <Filter>Source Files\0. utilities\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="ConsoleApp.ixx">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\inc\CommandLineArgs.ixx">
+      <Filter>Source Files\1. arguments\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\inc\GrepArguments.ixx">
+      <Filter>Source Files\1. arguments\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\inc\help.ixx">
+      <Filter>Source Files\1. arguments\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\inc\ModeArguments.ixx">
+      <Filter>Source Files\1. arguments\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\inc\parse_grep.ixx">
+      <Filter>Source Files\1. arguments\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\inc\parse_mode.ixx">
+      <Filter>Source Files\1. arguments\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\inc\parse_usage.ixx">
+      <Filter>Source Files\1. arguments\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\inc\UsageArguments.ixx">
+      <Filter>Source Files\1. arguments\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\src\help.cpp">
+      <Filter>Source Files\1. arguments\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\src\parse_grep.cpp">
+      <Filter>Source Files\1. arguments\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\src\parse_mode.cpp">
+      <Filter>Source Files\1. arguments\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\src\parse_usage.cpp">
+      <Filter>Source Files\1. arguments\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\1. arguments\arguments.ixx">
+      <Filter>Source Files\1. arguments</Filter>
+    </ClCompile>
+    <ClCompile Include="..\2. threading\inc\Cpp20ThreadPool.ixx">
+      <Filter>Source Files\2. threading\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\2. threading\inc\CriticalSection.ixx">
+      <Filter>Source Files\2. threading\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\2. threading\inc\ThreadPool.ixx">
+      <Filter>Source Files\2. threading\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\2. threading\inc\Win32ThreadPool.ixx">
+      <Filter>Source Files\2. threading\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\2. threading\src\Cpp20ThreadPool.cpp">
+      <Filter>Source Files\2. threading\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\2. threading\src\CriticalSection.cpp">
+      <Filter>Source Files\2. threading\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\2. threading\src\ThreadPool.cpp">
+      <Filter>Source Files\2. threading\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\2. threading\src\Win32ThreadPool.cpp">
+      <Filter>Source Files\2. threading\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\2. threading\threading.ixx">
+      <Filter>Source Files\2. threading</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\inc\benchmark.ixx">
+      <Filter>Source Files\3. usage\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\inc\Extension.ixx">
+      <Filter>Source Files\3. usage\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\inc\ExtensionInfo.ixx">
+      <Filter>Source Files\3. usage\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\inc\run_usage.ixx">
+      <Filter>Source Files\3. usage\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\inc\scan_directory.ixx">
+      <Filter>Source Files\3. usage\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\inc\usage_report.ixx">
+      <Filter>Source Files\3. usage\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\inc\verbose.ixx">
+      <Filter>Source Files\3. usage\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\src\benchmark.cpp">
+      <Filter>Source Files\3. usage\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\src\run_usage.cpp">
+      <Filter>Source Files\3. usage\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\src\scan_directory.cpp">
+      <Filter>Source Files\3. usage\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\src\usage_report.cpp">
+      <Filter>Source Files\3. usage\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\src\verbose.cpp">
+      <Filter>Source Files\3. usage\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\3. usage\usage.ixx">
+      <Filter>Source Files\3. usage</Filter>
+    </ClCompile>
+    <ClCompile Include="..\4. grep\inc\grep_report.ixx">
+      <Filter>Source Files\4. grep\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\4. grep\inc\GrepEngine.ixx">
+      <Filter>Source Files\4. grep\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\4. grep\inc\GrepResults.ixx">
+      <Filter>Source Files\4. grep\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\4. grep\inc\run_grep.ixx">
+      <Filter>Source Files\4. grep\inc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\4. grep\src\grep_report.cpp">
+      <Filter>Source Files\4. grep\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\4. grep\src\GrepEngine.cpp">
+      <Filter>Source Files\4. grep\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\4. grep\src\run_grep.cpp">
+      <Filter>Source Files\4. grep\src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\4. grep\grep.ixx">
+      <Filter>Source Files\4. grep</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ultrascan.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\0. utilities\utilities.ixx">
+      <Filter>Source Files\0. utilities</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="makeapp.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\.gitignore" />
+    <None Include="..\README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="ultrascan.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>
