@@ -22,7 +22,7 @@
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{e84a49c4-4452-424c-881e-b7f550ebfb0b}</ProjectGuid>
-    <RootNamespace>fileusage</RootNamespace>
+    <RootNamespace>ultrascan</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
