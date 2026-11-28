@@ -15,4 +15,4 @@ jobs:
   release:
     uses: khangvum/workflows/.github/workflows/cpp-release.yml@main
     with:
-      app_name: fileusage
+      app_name: ultrascan
