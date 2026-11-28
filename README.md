@@ -29,7 +29,7 @@ The application uses the selected thread pool to parallelize work in each mode:
 - **Usage mode:** Scans directories concurrently and aggregates file counts and sizes locally before merging results.
 - **Grep mode:** Searches eligible files concurrently.
 
-## 💻 Usage
+## Usage
 
 ```text
 Usage: ultrascan <mode> [arguments]
