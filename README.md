@@ -1,6 +1,6 @@
 # UltraScan
 
-A **_C++23 Windows console application_** for analyzing directory contents. Use **_usage mode_** to group files by extension and report their counts and total sizes, or **_grep mode_** to search file contents with a regular expression.
+A **_C++23 Windows console application_** for analyzing directory contents, with **_usage mode_** to group files by extension and report their counts and total sizes, and **_grep mode_** to search file contents with a regular expression.
 
 [![C++ Release Build](https://github.com/khangvum/ultrascan/actions/workflows/release.yml/badge.svg)](https://github.com/khangvum/ultrascan/actions/workflows/release.yml)
 [![Security Scan](https://github.com/khangvum/ultrascan/actions/workflows/security.yml/badge.svg)](https://github.com/khangvum/ultrascan/actions/workflows/security.yml)
