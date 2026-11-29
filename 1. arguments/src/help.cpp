@@ -16,7 +16,7 @@ namespace ultrascan {
             "\tmodes:\n"
             "\t\tusage\tlist file usage grouped by extension\n"
             "\t\tgrep\tsearch files for a regular expression\n\n"
-            "\tRun \"ultrascan usage -h\" or \"ultrascan grep\" for the mode's arguments\n");
+            "\tRun \"ultrascan usage -h\" or \"ultrascan grep\" for the mode's arguments\n\n");
     }
 
     void print_usage_help() {
@@ -30,7 +30,7 @@ namespace ultrascan {
             "\t\tb\tbenchmark\n"
             "\t\tx\tfilter with a regular expression\n\n"
             "\tfolder\n"
-            "\t\tstarting folder or current folder if not specified\n");
+            "\t\tstarting folder or current folder if not specified\n\n");
     }
 
     void print_grep_help() {
@@ -44,6 +44,6 @@ namespace ultrascan {
             "\t\t\tregular expression to match against file contents\n"
             "\textensions\n"
             "\t\t\toptional dot-separated list, for example .cpp.hpp\n"
-            "\t\t\tdefaults to .txt when omitted\n");
+            "\t\t\tdefaults to .txt when omitted\n\n");
     }
 }	// End of namespace ultrascan
