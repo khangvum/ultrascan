@@ -52,7 +52,7 @@ namespace ultrascan {
 		atexit(restore_codepage);
 
         printer.setcolor(Color::black, Color::dark_white)
-            .print(" ultrascan{}{} 2.0.0 {}2024-2027, Manh Khang Vu ",
+            .print(" ultrascan{}{} 2.0.1 {}2024-2027, Manh Khang Vu ",
                 mode.empty() ? "" : " ", mode, copyright);
         printer.setcolor(Color::white).print("\n\n");
 	}
