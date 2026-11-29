@@ -8,13 +8,17 @@
   =============================================================
   Revision History
   -------------------------------------------------------------
+  
+  Version 2026.11.29
+      Convert to C++23 modules
+      Integrate grep and file usage
 
   Version 2026.10.23
-	  Updated to C++23
-	  Improved ThreadPool synchronization
+	  Update to C++23
+	  Improve ThreadPool synchronization
 
   Version 2026.10.22
-	  Added singleton pattern to application
+	  Add singleton pattern to application
 
   Version 2024.12.03
 	  Directory hierarchy cleanup
@@ -24,7 +28,7 @@
 	  Classes cleanup
 
   Version 2024.06.18
-	  Added ThreadPool
+	  Add ThreadPool
 
   Version 2024.04.19
 	  Alpha release
