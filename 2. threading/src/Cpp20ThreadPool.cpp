@@ -2,7 +2,8 @@
 	\brief	    C++20 thread pool
 	\author	    Manh Khang Vu
 	\date	    2026-11-26
-	\copyright	Manh Khang Vu
+	\copyright	Manh Khang Vu
+
 
   =============================================================
   Revision History
