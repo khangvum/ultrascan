@@ -2,7 +2,8 @@
 	\brief	    Command line container alias
 	\author	    Manh Khang Vu
 	\date	    2026-11-26
-	\copyright	Manh Khang Vu
+	\copyright	Manh Khang Vu
+
 
   =============================================================
   Revision History
